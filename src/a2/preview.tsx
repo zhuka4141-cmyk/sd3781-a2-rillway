@@ -1,57 +1,83 @@
 import { createRoot } from "react-dom/client";
 import { ConfirmationCard, ListingCard, MainNavigation, PropertyHighlight, ReservationCard, ReturnLink } from "./StayComponents";
-import { confirmationPath, detailPath, homePath, previewStays, rillwayStay, trip } from "./stays";
+import { confirmationPath, dateLabel, findStay, guestsLabel, homePath, rillwayStay, stayPath, stays, tripFromQuery } from "./stays";
+import type { Stay, Trip } from "./stays";
+import { useCurrency, useLocalPreference } from "./preferences";
 import "./stay.css";
 
-function Home() {
+function App() {
+  const query = new URLSearchParams(location.search);
+  const path = location.pathname.replace(/\/$/, "");
+  const onHome = path === homePath.replace(/\/$/, "");
+  const onConfirmation = path === confirmationPath.replace(/\/$/, "");
+  const detail = stays.find((stay) => stayPath(stay.id).replace(/\/$/, "") === path);
+  const bookedStay = findStay(query.get("stay")) ?? rillwayStay;
+  const [saved, setSaved] = useLocalPreference<string[]>("a2-saved", []);
+  const [currency, setCurrency] = useCurrency();
+
+  function toggleSaved(id: string) {
+    setSaved(saved.includes(id) ? saved.filter((item) => item !== id) : [...saved, id]);
+  }
+
+  const place = query.get("place")?.trim().toLowerCase() ?? "";
+  const guests = Number(query.get("guests")) || 0;
+  const week = query.get("week") ?? "";
+  const savedOnly = query.has("saved");
+  const results = stays.filter((stay) =>
+    (!savedOnly || saved.includes(stay.id)) &&
+    `${stay.name} ${stay.description}`.toLowerCase().includes(place) &&
+    (!week || stay.checkIn === week) && stay.capacity >= guests,
+  );
+  const confirmedTrip: Trip = tripFromQuery(bookedStay, query);
+  document.title = onHome ? "Cabin stays" : detail?.name ?? (onConfirmation ? "Booking confirmation" : "Page not found");
+
+  function card(stay: Stay, href?: string) {
+    return <ListingCard key={stay.id} stay={stay} href={href} currency={currency}
+      saved={saved.includes(stay.id)} onSave={() => toggleSaved(stay.id)} />;
+  }
+
   return (
-    <main className="a2-page a2-home">
-      <h1 className="a2-sr">Stays</h1>
-      <ListingCard stay={rillwayStay} href={detailPath} />
-      {previewStays.map((stay) => <ListingCard key={stay.name} stay={stay} />)}
-    </main>
+    <div className="a2">
+      <MainNavigation currency={currency} onCurrency={setCurrency} savedCount={saved.length} query={query} />
+      {onHome && (
+        <main className="a2-page a2-home">
+          <h1 className={savedOnly || place || week || guests ? "a2-results" : "a2-sr"}>
+            {savedOnly ? "Saved stays" : "Stays"}
+            {(savedOnly || place || week || guests > 0) && <small> · {results.length} found · <a href={homePath}>Clear filters</a></small>}
+          </h1>
+          {results.length ? results.map((stay) => {
+            const options = new URLSearchParams();
+            if (guests > 0) options.set("guests", String(guests));
+            const href = options.size ? `${stayPath(stay.id)}?${options}` : stayPath(stay.id);
+            return card(stay, href);
+          }) : <p className="a2-results">No matching cabins. Try a different destination, week or guest count.</p>}
+        </main>
+      )}
+      {detail && (
+        <main className="a2-page a2-detail">
+          <div className="a2-detail-listing">
+            <a href={homePath} className="a2-back">← All stays</a>
+            <h1>{detail.name}</h1>
+            {card(detail)}
+            {detail.highlights.map((highlight) => <PropertyHighlight key={highlight}>{highlight}</PropertyHighlight>)}
+          </div>
+          <ReservationCard stay={detail} initialTrip={tripFromQuery(detail, query)} currency={currency} />
+        </main>
+      )}
+      {onConfirmation && (
+        <main className="a2-page a2-booking">
+          <div className="a2-booking-message">
+            <h1>Booking confirmation</h1>
+            <PropertyHighlight>Demo stay · {dateLabel(confirmedTrip.checkIn)} to {dateLabel(confirmedTrip.checkOut)} · {guestsLabel(confirmedTrip.guests)}</PropertyHighlight>
+            <ReturnLink />
+          </div>
+          <ConfirmationCard stay={bookedStay} trip={confirmedTrip} currency={currency} />
+        </main>
+      )}
+      {!onHome && !detail && !onConfirmation &&
+        <main className="a2-page a2-missing"><h1>Page not found</h1><ReturnLink /></main>}
+    </div>
   );
 }
 
-function Detail() {
-  return (
-    <main className="a2-page a2-detail">
-      <h1 className="a2-sr">{rillwayStay.name}</h1>
-      <div className="a2-detail-listing">
-        <ListingCard stay={rillwayStay} />
-        <PropertyHighlight>A log cabin with a metal roof and a clearing at the edge of the woods.</PropertyHighlight>
-        <PropertyHighlight>Three sets of bunk beds, a propane stove and a vault toilet. No electricity or running water.</PropertyHighlight>
-      </div>
-      <ReservationCard />
-    </main>
-  );
-}
-
-function Confirmation() {
-  return (
-    <main className="a2-page a2-booking">
-      <h1 className="a2-sr">Booking confirmation</h1>
-      <div className="a2-booking-message">
-        <PropertyHighlight>Demo stay: {trip.summary}. {trip.guests}. No payment was made.</PropertyHighlight>
-        <ReturnLink />
-      </div>
-      <ConfirmationCard />
-    </main>
-  );
-}
-
-const pages = {
-  [homePath]: { title: "Stays", view: <Home /> },
-  [detailPath]: { title: "Rillway Cabin", view: <Detail /> },
-  [confirmationPath]: { title: "Booking confirmation", view: <Confirmation /> },
-};
-const path = location.pathname.replace(/\/$/, "");
-const route = Object.keys(pages).find((candidate) => candidate.replace(/\/$/, "") === path);
-const page = route ? pages[route] : undefined;
-document.title = page?.title ?? "Page not found";
-createRoot(document.getElementById("root")!).render(
-  <div className="a2">
-    <MainNavigation />
-    {page?.view ?? <main className="a2-page a2-missing"><h1>Page not found</h1><ReturnLink /></main>}
-  </div>,
-);
+createRoot(document.getElementById("root")!).render(<App />);
