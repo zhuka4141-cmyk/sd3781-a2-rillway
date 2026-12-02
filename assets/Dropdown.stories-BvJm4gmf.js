@@ -1,0 +1,41 @@
+import{j as n}from"./jsx-runtime-D_zvdyIk.js";import{within as pe,expect as ue}from"./index-DH-M5T-F.js";import{r as o}from"./index-kmstmYw1.js";import{a as me}from"./i18n-BX5gp-Y6.js";const j=o.forwardRef(function({type:i="default",size:v="md",disabled:D=!1,invalid:E=!1,label:y,items:l=[],value:S,defaultValue:Z,placeholder:ee,helperText:_,onValueChange:k,className:ae,children:ne,...se},te){const oe=me(),re=ee??oe.selectPlaceholder,c=o.useId(),[r,d]=o.useState(!1),[ie,le]=o.useState(Z??""),[p,u]=o.useState(-1),q=o.useRef(null),N=o.useRef(null),I=S??ie,t=l.map((e,a)=>a).filter(e=>{var a;return!((a=l[e])!=null&&a.disabled)}),g=l.find(e=>e.value===I),A=e=>{var s;const a=l[e];!a||a.disabled||(S===void 0&&le(a.value),k==null||k(a.value),d(!1),(s=N.current)==null||s.focus())};o.useEffect(()=>{if(!r)return;const e=a=>{var s;(s=q.current)!=null&&s.contains(a.target)||d(!1)};return document.addEventListener("mousedown",e),()=>document.removeEventListener("mousedown",e)},[r]);const F=e=>{if(!t.length)return;const a=t.indexOf(p),s=a===-1?t[0]:t[(a+e+t.length)%t.length];s!==void 0&&u(s)},de=e=>{if(!D){if(!r&&(e.key==="ArrowDown"||e.key==="ArrowUp"||e.key==="Enter"||e.key===" ")){e.preventDefault(),d(!0);const a=l.findIndex(s=>s.value===I);u(a>=0?a:t[0]??-1);return}r&&(e.key==="ArrowDown"?(e.preventDefault(),F(1)):e.key==="ArrowUp"?(e.preventDefault(),F(-1)):e.key==="Home"?(e.preventDefault(),u(t[0]??-1)):e.key==="End"?(e.preventDefault(),u(t[t.length-1]??-1)):e.key==="Enter"||e.key===" "?(e.preventDefault(),A(p)):e.key==="Escape"?(e.preventDefault(),d(!1)):e.key==="Tab"&&d(!1))}},ce=["ds-dropdown",`ds-dropdown--${i}`,`ds-dropdown--${v}`,ae].filter(Boolean).join(" "),$=`${c}-list`,T=`${c}-label`,z=`${c}-help`;return n.jsxs("div",{ref:te,className:ce,"data-testid":"ds-dropdown","aria-disabled":D||void 0,...se,children:[y?n.jsx("span",{id:T,className:"ds-dropdown__label",children:y}):null,n.jsxs("div",{ref:q,className:"ds-dropdown__field",children:[n.jsxs("button",{type:"button",ref:N,className:"ds-dropdown__trigger",role:"combobox","aria-expanded":r,"aria-haspopup":"listbox","aria-controls":$,"aria-labelledby":y?T:void 0,"aria-invalid":E||void 0,"aria-describedby":_?z:void 0,"aria-activedescendant":r&&p>=0?`${c}-o-${p}`:void 0,disabled:D,onClick:()=>d(e=>!e),onKeyDown:de,children:[n.jsx("span",{className:g?"ds-dropdown__value":"ds-dropdown__placeholder",children:(g==null?void 0:g.label)??re}),n.jsx("svg",{className:"ds-dropdown__chevron",viewBox:"0 0 16 16",width:"16",height:"16","aria-hidden":!0,focusable:"false",children:n.jsx("path",{d:"M4 6l4 4 4-4",stroke:"currentColor",strokeWidth:"1.5",fill:"none",strokeLinecap:"round",strokeLinejoin:"round"})})]}),n.jsx("ul",{id:$,role:"listbox",className:"ds-dropdown__list","aria-labelledby":y?T:void 0,hidden:!r,children:l.map((e,a)=>n.jsx("li",{id:`${c}-o-${a}`,role:"option",className:"ds-dropdown__option","aria-selected":e.value===I,"aria-disabled":e.disabled||void 0,"data-active":a===p||void 0,onMouseDown:s=>{s.preventDefault(),A(a)},onMouseEnter:()=>u(a),children:e.label},e.value))})]}),_?n.jsx("span",{id:z,className:E?"ds-dropdown__help ds-dropdown__help--invalid":"ds-dropdown__help",children:_}):null,ne]})});j.__docgenInfo={description:"A custom-built dropdown for picking one option.\n\nFollows the WAI-ARIA combobox + listbox pattern. If a native `select` can do the job, use `Select` —\nthe native one works much better on mobile. Use this one only when the options need formatting.\n\nFocus stays on the trigger, and `aria-activedescendant` points to the active option.\nIf focus moved to each option, screen readers would announce it as if you had left the list.",methods:[],displayName:"Dropdown",props:{type:{required:!1,tsType:{name:"union",raw:'"default" | "inline"',elements:[{name:"literal",value:'"default"'},{name:"literal",value:'"inline"'}]},description:"Figma: Type",defaultValue:{value:'"default"',computed:!1}},size:{required:!1,tsType:{name:"union",raw:'"sm" | "md" | "lg"',elements:[{name:"literal",value:'"sm"'},{name:"literal",value:'"md"'},{name:"literal",value:'"lg"'}]},description:"Figma: Size",defaultValue:{value:'"md"',computed:!1}},disabled:{required:!1,tsType:{name:"boolean"},description:"Figma: Disabled",defaultValue:{value:"false",computed:!1}},invalid:{required:!1,tsType:{name:"boolean"},description:"Figma: Invalid",defaultValue:{value:"false",computed:!1}},label:{required:!1,tsType:{name:"string"},description:""},items:{required:!1,tsType:{name:"Array",elements:[{name:"DropdownOption"}],raw:"DropdownOption[]"},description:"",defaultValue:{value:"[]",computed:!1}},value:{required:!1,tsType:{name:"string"},description:""},defaultValue:{required:!1,tsType:{name:"string"},description:""},placeholder:{required:!1,tsType:{name:"string"},description:""},helperText:{required:!1,tsType:{name:"string"},description:""},onValueChange:{required:!1,tsType:{name:"signature",type:"function",raw:"(value: string) => void",signature:{arguments:[{type:{name:"string"},name:"value"}],return:{name:"void"}}},description:"Not named onSelect, because onSelect is already a native DOM event and can't be used."},children:{required:!1,tsType:{name:"ReactNode"},description:""}},composes:["Omit"]};const be={title:"Components/Dropdown",component:j,tags:["autodocs"],parameters:{layout:"centered",docs:{story:{inline:!1,iframeHeight:560}}},args:{label:"Design system",items:[{value:"figma",label:"Figma"},{value:"tokens",label:"Design tokens"},{value:"storybook",label:"Storybook"},{value:"codeconnect",label:"Code Connect"}],type:"default",size:"md",disabled:!1,invalid:!1},argTypes:{type:{control:"inline-radio",options:["default","inline"]},size:{control:"inline-radio",options:["sm","md","lg"]},disabled:{control:"boolean"},invalid:{control:"boolean"},label:{control:"text"}}},b={args:{type:"default"},play:async({canvasElement:f})=>{const i=pe(f);await ue(i.getByTestId("ds-dropdown")).toBeInTheDocument()}},w={args:{type:"inline"}},h={args:{disabled:!0}},x={args:{invalid:!0}},m={parameters:{controls:{disable:!0}},render:f=>n.jsx("div",{style:{display:"grid",gap:16},children:["default","inline"].map(i=>n.jsx("div",{style:{display:"flex",gap:12,alignItems:"center"},children:["sm","md","lg"].map(v=>n.jsx(j,{...f,type:i,size:v},v))},i))})};var O,B,M;b.parameters={...b.parameters,docs:{...(O=b.parameters)==null?void 0:O.docs,source:{originalSource:`{
+  args: {
+    type: "default"
+  },
+  play: async ({
+    canvasElement
+  }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByTestId("ds-dropdown")).toBeInTheDocument();
+  }
+}`,...(M=(B=b.parameters)==null?void 0:B.docs)==null?void 0:M.source}}};var R,L,U;w.parameters={...w.parameters,docs:{...(R=w.parameters)==null?void 0:R.docs,source:{originalSource:`{
+  args: {
+    type: "inline"
+  }
+}`,...(U=(L=w.parameters)==null?void 0:L.docs)==null?void 0:U.source}}};var V,C,H;h.parameters={...h.parameters,docs:{...(V=h.parameters)==null?void 0:V.docs,source:{originalSource:`{
+  args: {
+    disabled: true
+  }
+}`,...(H=(C=h.parameters)==null?void 0:C.docs)==null?void 0:H.source}}};var W,K,P;x.parameters={...x.parameters,docs:{...(W=x.parameters)==null?void 0:W.docs,source:{originalSource:`{
+  args: {
+    invalid: true
+  }
+}`,...(P=(K=x.parameters)==null?void 0:K.docs)==null?void 0:P.source}}};var G,J,Q,X,Y;m.parameters={...m.parameters,docs:{...(G=m.parameters)==null?void 0:G.docs,source:{originalSource:`{
+  parameters: {
+    controls: {
+      disable: true
+    }
+  },
+  render: args => <div style={{
+    display: "grid",
+    gap: 16
+  }}>\r
+      {(["default", "inline"] as const).map(type => <div key={type} style={{
+      display: "flex",
+      gap: 12,
+      alignItems: "center"
+    }}>\r
+          {(["sm", "md", "lg"] as const).map(size => <Dropdown key={size} {...args} type={type} size={size} />)}\r
+        </div>)}\r
+    </div>
+}`,...(Q=(J=m.parameters)==null?void 0:J.docs)==null?void 0:Q.source},description:{story:"Every Figma variant side by side, to compare with Figma — Type × Size.",...(Y=(X=m.parameters)==null?void 0:X.docs)==null?void 0:Y.description}}};const we=["Default","Inline","Disabled","Invalid","Matrix"];export{b as Default,h as Disabled,w as Inline,x as Invalid,m as Matrix,we as __namedExportsOrder,be as default};
