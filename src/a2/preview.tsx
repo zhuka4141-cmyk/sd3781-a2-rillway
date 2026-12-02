@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { ConfirmationCard, ListingCard, MainNavigation, PropertyHighlight, ReservationCard, ReturnLink } from "./StayComponents";
-import { confirmationPath, detailPath, previewStays, rillwayStay, trip } from "./stays";
+import { confirmationPath, detailPath, homePath, previewStays, rillwayStay, trip } from "./stays";
 import "./stay.css";
 
 function Home() {
@@ -41,12 +41,13 @@ function Confirmation() {
 }
 
 const pages = {
-  "/": { title: "Stays", view: <Home /> },
+  [homePath]: { title: "Stays", view: <Home /> },
   [detailPath]: { title: "Rillway Cabin", view: <Detail /> },
   [confirmationPath]: { title: "Booking confirmation", view: <Confirmation /> },
 };
-const path = location.pathname.replace(/\/$/, "") || "/";
-const page = pages[path as keyof typeof pages];
+const path = location.pathname.replace(/\/$/, "");
+const route = Object.keys(pages).find((candidate) => candidate.replace(/\/$/, "") === path);
+const page = route ? pages[route] : undefined;
 document.title = page?.title ?? "Page not found";
 createRoot(document.getElementById("root")!).render(
   <div className="a2">

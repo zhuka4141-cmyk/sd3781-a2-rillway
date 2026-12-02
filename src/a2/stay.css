@@ -43,6 +43,24 @@ body { margin: 0; }
 .a2 .a2-listing-link:hover strong:first-child { text-decoration: underline; }
 .a2-listing-photo { position: relative; aspect-ratio: 303 / 287; overflow: hidden; border-radius: var(--a2-radius); margin-bottom: 14px; }
 .a2-listing-photo img, .a2-confirmation-listing img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.a2-view-stay {
+  position: absolute;
+  inset: auto auto 18px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--a2-white);
+  color: var(--a2-text);
+  font-weight: 600;
+  box-shadow: 0 2px 8px #0003;
+}
+.a2-listing-link:hover .a2-view-stay,
+.a2-listing-link:focus-visible .a2-view-stay {
+  background: var(--a2-text);
+  color: var(--a2-white);
+}
 .a2-heart { position: absolute; top: 8px; right: 16px; color: white; font-size: 27px; text-shadow: 0 1px 6px #0008; }
 .a2-dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; align-items: center; }
 .a2-dots i { width: 6px; height: 6px; border-radius: 50%; background: #ffffffa0; }

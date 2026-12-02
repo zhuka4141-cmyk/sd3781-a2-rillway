@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "../components/Link/Link";
-import { confirmationPath, money, priceRows, rillwayStay, total, trip } from "./stays";
+import { confirmationPath, homePath, money, priceRows, rillwayStay, total, trip } from "./stays";
 import type { Stay } from "./stays";
 import "./stay.css";
 
@@ -29,6 +29,7 @@ export function ListingCard({ stay, href }: { stay: Stay; href?: string }) {
         <img src={stay.photo} alt="" />
         <span className="a2-heart" aria-hidden="true">♡</span>
         <span className="a2-dots" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+        {href && <span className="a2-view-stay">View stay <span aria-hidden="true">→</span></span>}
       </div>
       <div className="a2-listing-heading">
         <strong>{stay.name}</strong>
@@ -109,5 +110,5 @@ export function ConfirmationCard() {
 }
 
 export function ReturnLink() {
-  return <Link className="a2-action a2-return" href="/">Back to stays</Link>;
+  return <Link className="a2-action a2-return" href={homePath}>Back to stays</Link>;
 }

@@ -3,8 +3,10 @@ import ninko from "./photos/ninko-2.png";
 import schnaus from "./photos/schnaus-alt.png";
 import kenck from "./photos/kenck.png";
 
-export const detailPath = "/stays/rillway";
-export const confirmationPath = "/booking/confirmation";
+export const homePath = import.meta.env.BASE_URL;
+const routeSuffix = homePath === "/" ? "" : "/";
+export const detailPath = `${homePath}stays/rillway${routeSuffix}`;
+export const confirmationPath = `${homePath}booking/confirmation${routeSuffix}`;
 export const trip = {
   checkIn: "12/12/2026",
   checkOut: "12/17/2026",
